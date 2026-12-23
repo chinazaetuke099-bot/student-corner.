@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-site-verification" content="A4ZLetUyVnsm_iGZD0YMzn7Bgz7qjTrJsIBum3Fc-f4" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100c19">
+<meta name="description" content="Student Corner — connect, express, discover and learn.">
+<title>Student Corner ✦</title>
+<style>
+:root{
+ --bg:#100c19;--panel:#1b1428;--panel2:#241934;--purple:#9b6cff;
+ --purple2:#7545bd;--gold:#e9bd69;--white:#fff;--muted:#b9aecb;
+ --line:#392b4c;--soft:#ffffff0d
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at top,#211333 0,#100c19 48%);color:var(--white);font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+header{padding:17px 15px 0;background:linear-gradient(120deg,#211333,#48266d,#171020);border-bottom:1px solid #49345e;position:sticky;top:0;z-index:5;box-shadow:0 8px 28px #0005}
+.top{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:21px;font-weight:950;letter-spacing:.5px}.brand span{color:var(--gold)}
+.tag{color:#d4c3e9;font-size:12px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{position:relative;background:#ffffff15;color:white;border:1px solid #74578e;border-radius:12px;padding:8px 12px;font-size:21px;min-width:43px}
+.badge-count{position:absolute;top:-7px;right:-6px;background:var(--gold);color:#24152d;border-radius:20px;font-size:10px;font-weight:900;padding:1px 6px;display:none}
+.nav{display:flex;gap:7px;overflow-x:auto;margin:14px auto 0;max-width:1050px;padding:0 0 12px;scrollbar-width:thin}
+.nav button{white-space:nowrap;background:#ffffff10;border:1px solid #624b7c;color:white;padding:8px 13px;border-radius:22px}
+.nav button.active{background:var(--gold);color:#24152d;border-color:var(--gold);font-weight:800}
+main{max-width:1050px;margin:22px auto;padding:0 15px 50px}
+.panel{display:none}.panel.active{display:block;animation:appear .2s ease}
+@keyframes appear{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(135deg,#28183e,#171020);border:1px solid #5b3c78;border-radius:22px;padding:clamp(20px,4vw,30px);box-shadow:0 12px 35px #0003}
+.eyebrow{color:var(--gold);font-weight:850;font-size:11px;letter-spacing:2px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.12;margin:12px 0}
+h2{font-size:23px;line-height:1.25;margin:0 0 12px}h3{margin:5px 0}
+p{color:var(--muted);margin:8px 0}
+.gold{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:13px;margin-top:16px}
+.card{background:linear-gradient(145deg,var(--panel),#181123);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 8px 24px #0002}
+.card p{font-size:14px}
+.btn{background:linear-gradient(110deg,#b38aff,#8050ce);border:0;border-radius:11px;padding:10px 15px;color:white;font-weight:780;margin-top:8px;box-shadow:0 5px 14px #0003}
+.btn:hover,.icon-btn:hover{filter:brightness(1.12)}
+.goldbtn{background:linear-gradient(110deg,#f1d38d,#c18a37);color:#24172d}
+.outline-btn{background:#ffffff0c;border:1px solid #70558c;color:#f5edff;border-radius:10px;padding:9px 13px;margin-top:8px}
+.field{width:100%;padding:12px;background:#100c19;border:1px solid #59466c;border-radius:10px;color:white;font:inherit;margin:7px 0 13px;outline:none}
+.field:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b6cff22}
+label{font-size:13px;font-weight:750;color:#eee4fa}
+.pill{display:inline-block;background:#d8b66a20;color:var(--gold);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:850;letter-spacing:.4px}
+.topic{background:linear-gradient(120deg,#36204f,#20152e);border:1px solid #78549c;border-radius:18px;padding:19px;margin-top:16px}
+.post{padding:15px 0;border-bottom:1px solid var(--line)}
+.post:last-child{border-bottom:0}
+.reply{margin:10px 0 0 12px;padding:10px;border-left:2px solid var(--purple);background:#ffffff08;border-radius:8px;color:#e5d9f2;font-size:14px}
+.replybox{display:none;margin-top:10px}
+.day{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.day strong{color:var(--gold);white-space:nowrap}
+.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:9}
+.overlay.open{display:block}
+.drawer{position:fixed;right:0;top:0;height:100%;width:min(340px,88vw);background:#191126;border-left:1px solid #63477e;padding:22px;z-index:10;transform:translateX(105%);transition:.25s;overflow:auto}
+.drawer.open{transform:translateX(0)}
+.drawer button{width:100%;text-align:left;background:#ffffff0c;border:1px solid #38294a;color:white;padding:12px;border-radius:10px;margin:5px 0}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}
+.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#b68aff,#e9bd69);display:grid;place-items:center;font-size:25px;overflow:hidden;border:2px solid #9b6cff}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.notice{background:#382c1a;border:1px solid #8c6c36;color:#f4dca9;padding:12px;border-radius:12px;font-size:12px}
+.stat{font-size:27px;font-weight:900;color:var(--gold)}
+.small{font-size:12px}
+footer{text-align:center;color:#9889aa;padding:25px 15px;font-size:12px;border-top:1px solid #30223f}
+.quiz-question{padding:13px 0;border-bottom:1px solid var(--line)}
+.quiz-question label{display:block;font-weight:500;margin:6px 0;color:#d9cde8}
+.quiz-question input{accent-color:var(--purple);margin-right:7px}
+.meet-card{background:linear-gradient(135deg,#2b1b43,#171020);border:1px solid #76539a}
+.online-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #315d49;background:#10251d;color:#9be5b8;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+.online-dot{width:8px;height:8px;border-radius:50%;background:#42d887;box-shadow:0 0 9px #42d887}
+.live-room-card{background:linear-gradient(135deg,#211832,#171020);border:1px solid #9872bd;margin-top:12px}
+.empty{padding:16px 0;color:var(--muted)}
+#liveVideoGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:14px}
+.live-tile{background:#090710;border:1px solid #60457b;border-radius:12px;min-height:125px;overflow:hidden;position:relative}
+.live-tile video{width:100%;height:100%;min-height:125px;object-fit:cover}
+.live-tile span{position:absolute;left:8px;bottom:7px;background:#000a;padding:3px 7px;border-radius:7px;font-size:12px}
+.live-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.live-controls .field{margin-bottom:5px}
+@media(max-width:420px){.live-controls{grid-template-columns:1fr}}
+@media(max-width:520px){.brand{font-size:18px}.tag{font-size:11px}.nav button{padding:8px 11px;font-size:13px}.day{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div><div class="brand">STUDENT <span>CORNER ✦</span></div><div class="tag">Connect. Express. Discover.</div></div>
+  <div class="top-actions">
+   <span class="online-pill" title="Live count connects when the shared presence service is configured"><i class="online-dot"></i><span id="onlineCount">0 online</span></span>
+   <button class="icon-btn" onclick="openPage('notifications')" aria-label="Open notifications" title="Notifications">♧<span class="badge-count" id="headerBellCount"></span></button>
+   <button class="icon-btn" onclick="openMenu()" aria-label="Open menu" title="Menu">☰</button>
+  </div>
+ </div>
+ <nav class="nav" aria-label="Main navigation">
+  <button class="active" data-page="home">Home</button>
+  <button data-page="today">Today's Topic</button>
+  <button data-page="discussions">Discussions</button>
+  <button data-page="activities">Activities</button>
+  <button data-page="learning">Learning</button>
+ </nav>
+</header>
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+<aside class="drawer" id="drawer" aria-label="Student menu">
+ <div class="drawer-head"><b class="gold">MY STUDENT MENU</b><button onclick="closeMenu()" style="width:auto">✕</button></div>
+ <div class="card" style="margin:20px 0">
+  <div class="avatar" id="menuAvatar">👤</div>
+  <h3 id="menuName">Guest Student</h3><p>My student space</p>
+ </div>
+ <button onclick="openPage('profile')">👤 My Dashboard</button>
+ <button onclick="openPage('notifications')">🔔 Notifications <span id="drawerBellCount"></span></button>
+ <button onclick="openPage('myactivity')">💬 My Discussions & Replies</button>
+ <button onclick="openPage('results')">📊 My Results & Progress</button>
+ <button onclick="openPage('profile')">⚙️ Profile & Settings</button>
+ <p class="notice">Preview version: activity is saved only on this device/browser. It is not a private account or a shared community yet.</p>
+</aside>
+
+<main>
+<section id="home" class="panel active">
+ <div class="hero">
+  <span class="eyebrow">WELCOME TO YOUR COMMUNITY</span>
+  <h1>More than a conversation.<br><span class="gold">A place to belong.</span></h1>
+  <p>Meet new perspectives. Explore human behaviour. Share experiences. Learn from one another.</p>
+  <button class="btn goldbtn" onclick="openPage('today')">Explore today's topic →</button>
+ </div>
+ <div class="grid">
+  <div class="card"><div style="font-size:27px">💬</div><h3>Today's Topic</h3><p>One interesting question to get everyone thinking.</p><button class="btn" onclick="openPage('today')">Explore</button></div>
+  <div class="card"><div style="font-size:27px">🌍</div><h3>Real Conversations</h3><p>Friendship, confidence, relationships and experiences.</p><button class="btn" onclick="openPage('discussions')">Discover</button></div>
+  <div class="card"><div style="font-size:27px">📚</div><h3>Learning Corner</h3><p>Build knowledge in school subjects and beyond.</p><button class="btn" onclick="openPage('learning')">Start learning</button></div>
+ </div>
+ <div class="topic"><span class="eyebrow">THINK ABOUT IT</span><h2>Is being popular the same as being respected?</h2><p>What makes someone genuinely respected by their peers?</p><button class="btn goldbtn" onclick="openPage('discussions')">Share your opinion</button></div>
+ <div class="card meet-card" style="margin-top:16px">
+  <span class="eyebrow">LIVE DISCUSSIONS</span><h2>Meet up and talk respectfully.</h2>
+  <p>Open the Google Meet room when a trusted host has arranged the session.</p>
+  <a class="btn goldbtn" href="https://meet.google.com/ytd-tskz-aam" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">Join Google Meet ↗</a>
+  <p class="small">Only join sessions you expect. The host should control access and admit invited participants. Avoid sharing the meeting link publicly.</p>
+ </div>
+ <div class="card live-room-card">
+  <span class="eyebrow">STUDENT CORNER LIVE ROOM</span>
+  <h2>Small group. Real conversation.</h2>
+  <p>Maximum room size: <strong class="gold">6 participants, including the host.</strong></p>
+  <div class="live-controls">
+   <div><label for="liveNickname">Your nickname</label><input class="field" id="liveNickname" maxlength="24" placeholder="Choose a nickname"></div>
+   <div><label for="liveAccessCode">Private invitation code</label><input class="field" id="liveAccessCode" type="password" maxlength="80" placeholder="Ask the session host"></div>
+  </div>
+  <button class="btn" id="builtInRoomButton" type="button">Join private video room</button>
+  <button class="outline-btn" id="leaveLiveRoomButton" type="button" hidden>Leave room</button>
+  <p class="small" id="liveRoomStatus" aria-live="polite">Private invitation required. Camera and microphone are only requested after you choose to join. Maximum six participants.</p>
+  <div id="liveVideoGrid" aria-live="polite"></div>
+  <p class="small">Only join a session arranged by a trusted host. Do not share the invitation code publicly. Keep personal details private and leave if anyone makes you uncomfortable.</p>
+ </div>
+</section>
+
+<section id="today" class="panel">
+ <div class="hero">
+  <span class="eyebrow">YOUR DAILY CONVERSATION</span><h1>Today's <span class="gold">Topic.</span></h1>
+  <span class="pill">FRIENDSHIP & CONFIDENCE</span>
+  <h2 style="margin-top:17px">Why do some people find it difficult to approach their peers?</h2>
+  <p>Is it fear of rejection, lack of confidence, previous experiences or something else?</p>
+  <button class="btn goldbtn" onclick="openPage('discussions')">Join the discussion</button>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h2>Weekly timetable</h2>
+  <div class="day"><span>Monday · Friendship & relationships</span><strong>Social</strong></div>
+  <div class="day"><span>Tuesday · Education & intelligence</span><strong>Learning</strong></div>
+  <div class="day"><span>Wednesday · Confidence & social pressure</span><strong>Social</strong></div>
+  <div class="day"><span>Thursday · Human behaviour & emotions</span><strong>Social</strong></div>
+  <div class="day"><span>Friday · School life & peer influence</span><strong>Social</strong></div>
+  <div class="day"><span>Saturday · Opinions & big questions</span><strong>Social</strong></div>
+  <div class="day"><span>Sunday · Experiences & growth</span><strong>Social</strong></div>
+  <p>Our overall content target: 70% social topics and 30% education.</p>
+ </div>
+</section>
+
+<section id="discussions" class="panel">
+ <div class="hero"><span class="eyebrow">SPEAK YOUR MIND</span><h1>Let's <span class="gold">Discuss.</span></h1><p>Thoughtful opinions. Different experiences. Respectful conversations.</p></div>
+ <div class="card" style="margin-top:15px">
+  <h2>Start a discussion</h2>
+  <label for="postName">Nickname</label><input id="postName" class="field" placeholder="Your nickname" maxlength="24">
+  <label for="postTitle">Discussion title</label><input id="postTitle" class="field" placeholder="What would you like to discuss?" maxlength="100">
+  <label for="postText">Your opinion</label><textarea id="postText" class="field" rows="3" maxlength="1200" placeholder="Share your thoughts..."></textarea>
+  <button class="btn goldbtn" onclick="addPost()">Publish opinion</button>
+  <p class="small">Local preview: posts stay in this browser on this device only.</p>
+ </div>
+ <div class="card" style="margin-top:15px"><h2>Community conversations</h2><div id="posts"></div></div>
+ <div class="notice" style="margin-top:14px">Respect boundaries. Do not share your address, school timetable, phone number, passwords or other private details. A public community needs reporting and moderation tools.</div>
+</section>
+
+<section id="activities" class="panel">
+ <div class="hero"><span class="eyebrow">PARTICIPATE & DISCOVER</span><h1>Community <span class="gold">Activities.</span></h1><p>Challenges, polls, quizzes and positive participation.</p></div>
+ <div class="grid">
+  <div class="card"><h3>🧠 Question of the week</h3><p>Explore a big question and explain your reasoning.</p></div>
+  <div class="card"><h3>📊 Community polls</h3><p>Compare opinions respectfully.</p></div>
+  <div class="card"><h3>🎯 Daily challenge</h3><p>Try a short knowledge or creativity challenge.</p></div>
+  <div class="card"><h3>🏆 Weekly recognition</h3><p>Celebrate thoughtful and helpful contributions, not just popularity.</p></div>
+ </div>
+ <div class="card" style="margin-top:15px"><h2>Weekly contributors</h2><p>🥇 Thoughtful contributor — coming soon</p><p>🥈 Helpful contributor — coming soon</p><p>🥉 Curious mind — coming soon</p></div>
+</section>
+
+<section id="learning" class="panel">
+ <div class="hero"><span class="eyebrow">30% OF OUR COMMUNITY</span><h1>Keep your <span class="gold">mind growing.</span></h1><p>A learning space for school subjects, general knowledge and everyday discoveries.</p></div>
+ <div class="grid">
+  <div class="card"><h3>🧪 Chemistry</h3><p>Atoms, bonding, reactions, acids, bases and calculations.</p></div>
+  <div class="card"><h3>⚡ Physics</h3><p>Motion, energy, electricity, waves and everyday physics.</p></div>
+  <div class="card"><h3>🧬 Biology</h3><p>Cells, human biology, ecology and living organisms.</p></div>
+  <div class="card"><h3>📐 Mathematics</h3><p>Algebra, geometry, percentages and problem-solving.</p></div>
+  <div class="card"><h3>📝 English</h3><p>Grammar, vocabulary, comprehension and writing.</p></div>
+  <div class="card"><h3>🌐 General knowledge</h3><p>History, culture, technology and world discoveries.</p></div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <span class="pill">DAILY 5</span><h2 style="margin-top:8px">Quick knowledge check</h2>
+  <div id="quiz"></div><button class="btn goldbtn" onclick="gradeQuiz()">Submit answers</button><p id="quizResult" aria-live="polite"></p>
+ </div>
+</section>
+
+<section id="profile" class="panel">
+ <div class="hero"><span class="eyebrow">YOUR PERSONAL SPACE</span><h1>My <span class="gold">Dashboard.</span></h1><p>Your activity, profile and progress in one place.</p></div>
+ <div class="card" style="margin-top:15px">
+  <div class="avatar" id="profileAvatar">👤</div>
+  <label for="avatarFile">Choose a profile picture</label><input class="field" type="file" id="avatarFile" accept="image/png,image/jpeg,image/webp" onchange="previewAvatar()">
+  <label for="profileNickname">Your nickname</label><input class="field" id="profileNickname" maxlength="24" placeholder="Choose a nickname">
+  <button class="btn goldbtn" onclick="saveProfile()">Save profile preview</button><p id="profileMessage" aria-live="polite"></p>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="stat" id="postCount">0</div><p>Discussions started</p></div>
+  <div class="card"><div class="stat" id="replyCount">0</div><p>Replies written</p></div>
+  <div class="card"><div class="stat" id="scoreCount">Not yet</div><p>Latest Daily 5 score</p></div>
+ </div>
+ <div class="card" style="margin-top:15px"><h2>My recent activity</h2><div id="profileActivity"><p>No activity yet. Start a discussion or try Daily 5!</p></div></div>
+</section>
+
+<section id="notifications" class="panel">
+ <div class="hero"><span class="eyebrow">YOUR UPDATES</span><h1>Notifi<span class="gold">cations.</span></h1><p>Updates from actions in this local preview.</p></div>
+ <div class="card" style="margin-top:15px" id="notificationList"><p>No new notifications in this preview.</p></div>
+ <button class="outline-btn" onclick="clearNotifications()">Clear preview notifications</button>
+</section>
+
+<section id="myactivity" class="panel">
+ <div class="hero"><span class="eyebrow">YOUR CONTRIBUTIONS</span><h1>My <span class="gold">Activity.</span></h1><p>Keep track of the discussions and replies you make.</p></div>
+ <div class="card" style="margin-top:15px"><h2>My discussions</h2><div id="myPosts"><p>You haven't posted anything yet.</p></div><h2 style="margin-top:20px">My replies</h2><div id="myReplies"><p>You haven't replied yet.</p></div></div>
+</section>
+
+<section id="results" class="panel">
+ <div class="hero"><span class="eyebrow">YOUR PROGRESS</span><h1>My <span class="gold">Results.</span></h1><p>See your learning and participation progress.</p></div>
+ <div class="grid">
+  <div class="card"><h3>Daily 5</h3><div class="stat" id="resultScore">Not yet</div><p>Latest quiz score</p></div>
+  <div class="card"><h3>Learning</h3><div class="stat">Getting started</div><p>More progress tracking can be added later.</p></div>
+ </div>
+</section>
+</main>
+<footer>STUDENT CORNER ✦ Connect. Express. Discover.<br>Respect others. Protect your privacy. Keep growing.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+const buttons=document.querySelectorAll('.nav button');
+const STORAGE_KEY='studentCornerPreviewV1';
+// Add your own Supabase project URL and anon/public key here to enable real online presence.
+const SUPABASE_URL='';
+const SUPABASE_ANON_KEY='';
+let presenceClient=null, presenceChannel=null;
+function setOnlineCount(n){const el=document.getElementById('onlineCount');if(el)el.textContent=`${n} online`;}
+async function connectOnlinePresence(){
+ if(!SUPABASE_URL||!SUPABASE_ANON_KEY){const el=document.getElementById('onlineCount');if(el)el.textContent='online setup';return;}
+ try{
+  const {createClient}=window.supabase;presenceClient=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  presenceChannel=presenceClient.channel('student-corner-presence',{config:{presence:{key:crypto.randomUUID()}}});
+  presenceChannel.on('presence',{event:'sync'},()=>{const state=presenceChannel.presenceState();setOnlineCount(Object.keys(state).length);});
+  await presenceChannel.subscribe(async status=>{if(status==='SUBSCRIBED'){await presenceChannel.track({online_at:new Date().toISOString()});}});
+  window.addEventListener('pagehide',()=>{if(presenceChannel)presenceChannel.untrack();});
+ }catch(error){setOnlineCount(0);console.warn('Online presence is not connected yet.',error);}
+}
+
+const activity={posts:[],replies:[],notifications:[],score:null};
+let nickname='Guest Student',avatarData='';
+const seed=[
+ {id:'seed1',name:'Community',title:'Can friendship survive different opinions?',text:'What happens when two good friends disagree about something important?',replies:[]},
+ {id:'seed2',name:'Community',title:'Why do people sometimes follow a crowd?',text:'Is it about acceptance, pressure or wanting to fit in?',replies:[]}
+];
+function saveLocal(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({activity,nickname}));
+ }catch(e){/* Storage may be unavailable; the page still works for this session. */}
+}
+function loadLocal(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+  if(saved&&saved.activity){
+   activity.posts=Array.isArray(saved.activity.posts)?saved.activity.posts:[];
+   activity.replies=Array.isArray(saved.activity.replies)?saved.activity.replies:[];
+   activity.notifications=Array.isArray(saved.activity.notifications)?saved.activity.notifications:[];
+   activity.score=Number.isInteger(saved.activity.score)?saved.activity.score:null;
+   if(typeof saved.nickname==='string')nickname=saved.nickname;
+  }
+ }catch(e){}
+}
+function openPage(id){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));
+ buttons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ closeMenu();window.scrollTo({top:0,behavior:'smooth'});
+}
+buttons.forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
+function openMenu(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open')}
+function closeMenu(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open')}
+function makeText(tag,className,value){
+ const el=document.createElement(tag);if(className)el.className=className;el.textContent=value;return el;
+}
+function renderPosts(){
+ const box=document.getElementById('posts');box.innerHTML='';
+ [...seed,...activity.posts].forEach(p=>{
+  const d=document.createElement('div');d.className='post';
+  d.append(makeText('h3','',p.title),makeText('p','gold','By '+p.name),makeText('p','',p.text));
+  const b=makeText('button','btn','Reply');
+  const wrap=document.createElement('div');wrap.className='replybox';
+  const input=document.createElement('textarea');input.className='field';input.rows=2;input.maxLength=800;input.placeholder='Write a respectful reply...';input.setAttribute('aria-label','Write a reply');
+  const send=makeText('button','btn goldbtn','Send reply');
+  b.onclick=()=>{wrap.style.display=wrap.style.display==='block'?'none':'block'};
+  send.onclick=()=>addReply(p,input.value);
+  wrap.append(input,send);d.append(b,wrap);
+  (Array.isArray(p.replies)?p.replies:[]).forEach(r=>d.append(makeText('div','reply',r.name+': '+r.text)));
+  box.append(d);
+ });
+}
+function addPost(){
+ const name=(document.getElementById('postName').value.trim()||nickname).slice(0,24);
+ const title=document.getElementById('postTitle').value.trim(),textValue=document.getElementById('postText').value.trim();
+ if(!title||!textValue){alert('Please enter a title and your opinion.');return}
+ const p={id:String(Date.now()),name,title:title.slice(0,100),text:textValue.slice(0,1200),replies:[]};
+ activity.posts.unshift(p);activity.notifications.unshift('You published a discussion: '+p.title);
+ document.getElementById('postName').value='';document.getElementById('postTitle').value='';document.getElementById('postText').value='';
+ saveLocal();renderAll();
+}
+function addReply(post,textValue){
+ const value=textValue.trim();if(!value){alert('Write your reply first.');return}
+ const reply={name:nickname,text:value.slice(0,800)};
+ post.replies.push(reply);activity.replies.unshift({title:post.title,text:reply.text});
+ activity.notifications.unshift('You added a reply to: '+post.title);
+ saveLocal();renderAll();
+}
+function updateDashboard(){
+ document.getElementById('postCount').textContent=activity.posts.length;
+ document.getElementById('replyCount').textContent=activity.replies.length;
+ document.getElementById('scoreCount').textContent=activity.score===null?'Not yet':activity.score+'/5';
+ document.getElementById('resultScore').textContent=activity.score===null?'Not yet':activity.score+'/5';
+}
+function renderActivity(){
+ const posts=document.getElementById('myPosts'),replies=document.getElementById('myReplies'),recent=document.getElementById('profileActivity');
+ posts.innerHTML='';replies.innerHTML='';recent.innerHTML='';
+ if(!activity.posts.length)posts.append(makeText('p','empty','You have not started a discussion yet.'));
+ activity.posts.forEach(p=>posts.append(makeText('p','',p.title)));
+ if(!activity.replies.length)replies.append(makeText('p','empty','You have not written a reply yet.'));
+ activity.replies.forEach(r=>replies.append(makeText('p','',`Reply to ${r.title}: ${r.text}`)));
+ if(!activity.posts.length&&!activity.replies.length)recent.append(makeText('p','empty','No activity yet. Start a discussion or try Daily 5!'));
+ [...activity.posts.map(p=>'Started: '+p.title),...activity.replies.map(r=>'Replied to: '+r.title)].forEach(s=>recent.append(makeText('p','',s)));
+}
+function renderNotifications(){
+ const box=document.getElementById('notificationList');box.innerHTML='';
+ const count=activity.notifications.length;
+ document.getElementById('drawerBellCount').textContent=count?'('+count+')':'';
+ const badge=document.getElementById('headerBellCount');badge.textContent=count>9?'9+':String(count);badge.style.display=count?'block':'none';
+ if(!count){box.append(makeText('p','empty','No new notifications in this preview.'));return}
+ activity.notifications.forEach(n=>box.append(makeText('p','', '🔔 '+n)));
+}
+function clearNotifications(){activity.notifications=[];saveLocal();renderNotifications()}
+function saveProfile(){
+ const n=document.getElementById('profileNickname').value.trim();
+ if(!n){alert('Please enter a nickname.');return}
+ nickname=n.slice(0,24);document.getElementById('menuName').textContent=nickname;
+ document.getElementById('postName').value=nickname;
+ document.getElementById('profileMessage').textContent='Your preview profile has been updated on this device.';
+ saveLocal();
+}
+function previewAvatar(){
+ const f=document.getElementById('avatarFile').files[0];if(!f)return;
+ if(f.size>2*1024*1024){alert('Please choose an image smaller than 2 MB.');return}
+ const reader=new FileReader();
+ reader.onload=()=>{avatarData=reader.result;['profileAvatar','menuAvatar'].forEach(id=>{
+  const box=document.getElementById(id);box.innerHTML='';const img=document.createElement('img');img.alt='Profile picture';img.src=avatarData;box.append(img);
+ })};
+ reader.readAsDataURL(f);
+}
+const questions=[
+ {q:'What is 25% of 80?',a:['10','20','25'],c:1},
+ {q:'Which organelle releases energy during respiration?',a:['Mitochondrion','Nucleus','Ribosome'],c:0},
+ {q:'What is the chemical symbol for sodium?',a:['S','Na','So'],c:1},
+ {q:'Which word is an adverb?',a:['Quickly','Beauty','Table'],c:0},
+ {q:'What is the gradient of y = 3x + 2?',a:['2','3','5'],c:1}
+];
+function renderQuiz(){
+ const box=document.getElementById('quiz');box.innerHTML='';
+ questions.forEach((q,i)=>{
+  const d=document.createElement('div');d.className='quiz-question';
+  d.append(makeText('strong','',`${i+1}. ${q.q}`));
+  q.a.forEach((answer,j)=>{
+   const label=document.createElement('label');
+   const input=document.createElement('input');input.type='radio';input.name='q'+i;input.value=String(j);
+   label.append(input,document.createTextNode(answer));d.append(label);
+  });
+  box.append(d);
+ });
+}
+function gradeQuiz(){
+ let score=0,answered=0;
+ questions.forEach((q,i)=>{
+  const chosen=document.querySelector(`input[name="q${i}"]:checked`);
+  if(chosen){answered++;if(Number(chosen.value)===q.c)score++}
+ });
+ if(answered<questions.length){alert('Please answer all five questions before submitting.');return}
+ activity.score=score;activity.notifications.unshift(`Your Daily 5 result is ${score}/5.`);
+ document.getElementById('quizResult').textContent=`You scored ${score}/5. ${score===5?'Excellent work!':score>=3?'Good effort. Keep practising!':'Keep learning and try again!'}`;
+ saveLocal();updateDashboard();renderNotifications();
+}
+function renderAll(){
+ renderPosts();updateDashboard();renderActivity();renderNotifications();
+ document.getElementById('menuName').textContent=nickname;
+ document.getElementById('profileNickname').value=nickname==='Guest Student'?'':nickname;
+ document.getElementById('postName').value=nickname==='Guest Student'?'':nickname;
+}
+loadLocal();renderQuiz();renderAll();
+connectOnlinePresence();
+
+// LiveKit browser connection. The API secret stays on the Netlify server.
+let activeLiveRoom = null;
+const liveButton = document.getElementById('builtInRoomButton');
+const leaveButton = document.getElementById('leaveLiveRoomButton');
+const liveStatus = document.getElementById('liveRoomStatus');
+const videoGrid = document.getElementById('liveVideoGrid');
+function addLiveTile(identity, label, track) {
+ const tile=document.createElement('div'); tile.className='live-tile';
+ const video=document.createElement('video'); video.autoplay=true; video.playsInline=true; video.muted=(identity==='local');
+ track.attach(video); tile.append(video);
+ const name=document.createElement('span'); name.textContent=label; tile.append(name);
+ tile.dataset.identity=identity; videoGrid.append(tile);
+}
+function removeLiveTile(identity) {
+ const tile=[...videoGrid.children].find(el=>el.dataset.identity===identity);
+ if(tile){tile.querySelectorAll('video').forEach(v=>{try{v.srcObject=null;}catch{}});tile.remove();}
+}
+liveButton.addEventListener('click', async () => {
+ if(activeLiveRoom) return;
+ const name=document.getElementById('liveNickname').value.trim() || nickname;
+ const accessCode=document.getElementById('liveAccessCode').value;
+ if(!name || name==='Guest Student'){liveStatus.textContent='Please enter a nickname first.';return;}
+ if(!accessCode){liveStatus.textContent='Enter the private invitation code from your session host.';return;}
+ liveButton.disabled=true; liveStatus.textContent='Checking room access…';
+ try {
+  const response=await fetch('/.netlify/functions/livekit-token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,accessCode})});
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.error || 'Room access was not granted.');
+  const {Room,RoomEvent,Track}=await import('https://cdn.jsdelivr.net/npm/livekit-client@2.15.6/+esm');
+  const room=new Room({adaptiveStream:true,dynacast:true}); activeLiveRoom=room;
+  room.on(RoomEvent.TrackSubscribed,(track,publication,participant)=>{
+   if(track.kind===Track.Kind.Video) addLiveTile(participant.identity,participant.name||'Participant',track);
+  });
+  room.on(RoomEvent.TrackUnsubscribed,(track,publication,participant)=>{
+   if(track.kind===Track.Kind.Video) removeLiveTile(participant.identity);
+  });
+  room.on(RoomEvent.ParticipantDisconnected,p=>removeLiveTile(p.identity));
+  room.on(RoomEvent.Disconnected,()=>{activeLiveRoom=null;videoGrid.innerHTML='';liveButton.disabled=false;leaveButton.hidden=true;liveStatus.textContent='You left the video room.';});
+  await room.connect(data.url,data.token);
+  await room.localParticipant.enableCameraAndMicrophone();
+  const localVideo=room.localParticipant.getTrackPublication(Track.Source.Camera)?.track;
+  if(localVideo) addLiveTile('local',name+' (you)',localVideo);
+  room.remoteParticipants.forEach(participant=>participant.trackPublications.forEach(pub=>{
+   if(pub.track && pub.kind===Track.Kind.Video) addLiveTile(participant.identity,participant.name||'Participant',pub.track);
+  }));
+  liveStatus.textContent='Connected to the private room. Maximum six participants.';
+  liveButton.hidden=true;leaveButton.hidden=false;
+ } catch(error) {
+  liveStatus.textContent=error.message || 'Could not join. Check your connection and try again.';
+  if(activeLiveRoom){try{await activeLiveRoom.disconnect();}catch{} activeLiveRoom=null;}
+  liveButton.disabled=false;
+ }
+});
+leaveButton.addEventListener('click',async()=>{if(activeLiveRoom)await activeLiveRoom.disconnect();liveButton.hidden=false;liveButton.disabled=false;leaveButton.hidden=true;videoGrid.innerHTML='';});
+</script>
+</body>
+</html>
